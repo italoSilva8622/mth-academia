@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap');
+/* Barlow Condensed */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+/* Chakra Petch */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+/* Inter */
+
+:root {
+    /* Cores da marca */
+    --mth-red: #DC2626;
+    --mth-red-hover: #B91C1C;
+    --mth-black: #0A0A0C;
+    --mth-surface: #141418;
+    --mth-border: #26262C;
+    --mth-white: #FFFFFF;
+    --mth-text: #D4D4D8;
+    --mth-text-muted: #A1A1AA;
+
+    /* Fontes */
+    --font-title: 'Barlow Condensed', sans-serif;
+    --font-subtitle: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    background-color: #121313;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    /* Garante que fique por cima de tudo */
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    border: 1px solid #1ebe5d;
+    transform: scale(1.08);
+}
