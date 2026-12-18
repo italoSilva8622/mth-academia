@@ -41,6 +41,8 @@ a {
     text-decoration: none;
 }
 
+/* ---------------------------  Estilização da seção do menu de navegação  ------------------------------------------------------------------------- */
+
 .header {
     display: flex;
     flex-direction: row;
@@ -151,6 +153,8 @@ a {
     transform: translateY(-2px);
 }
 
+/* ---------------------------  Estilização da seção do painel principal  ------------------------------------------------------------------------- */
+
 .panel {
     position: relative;
     display: flex;
@@ -260,6 +264,152 @@ a {
     box-shadow: 5px 10px 35px rgba(220, 38, 38, 0.9);
 }
 
+/* ---------------------------  Estilização da seção de about  ------------------------------------------------------------------------- */
+.about {
+    border-top: 1px solid var(--mth-border);
+}
+
+.about-container {
+    max-width: 1360px;
+    margin: 60px auto;
+    padding: 0 30px;
+}
+
+.about-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-content-left {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-contet-eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--mth-text-muted);
+    margin-bottom: 14px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+
+}
+
+.about-content-left h2 {
+    font-weight: 700;
+    font-size: clamp(32px, 3.8vw, 54px);
+    font-family: var(--font-title);
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.about-content-p {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 1.72;
+    max-width: 66ch;
+    color: var(--mth-text);
+}
+
+.copy {
+    margin-top: 18px;
+}
+
+.about-social-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.link-social {
+    height: 48px;
+    min-width: 154px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid var(--mth-border);
+    border-radius: 5px;
+    background-color: var(--mth-black);
+    color: var(--mth-white);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.link-social svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.link-social:hover {
+    transform: translateY(-2px);
+}
+
+/* Hover Instagram */
+.link-instagram:hover {
+    border-color: #E1306C;
+    background: linear-gradient(45deg,
+            rgba(245, 133, 41, 0.18),
+            rgba(221, 42, 123, 0.18),
+            rgba(129, 52, 175, 0.18));
+    color: #E1306C;
+}
+
+/* Hover YouTube */
+.link-youtube:hover {
+    border-color: #FF0000;
+    background: linear-gradient(45deg,
+            rgba(255, 0, 0, 0.22),
+            rgba(185, 28, 28, 0.14),
+            rgba(20, 20, 24, 0.25));
+    color: #FF3333;
+}
+
+
+.linha {
+    display: flex;
+    gap: 6px;
+}
+
+.linha span {
+    width: 1px;
+    height: 500px;
+    display: block;
+}
+
+.about-content-right {
+    flex: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 540px;
+    border: 1px solid var(--mth-border);
+    object-fit: cover;
+    box-shadow: 5px 10px 35px rgba(220, 38, 38, 0.9);
+}
+
+
+
 .whatsapp-float {
     position: fixed;
     bottom: 24px;
@@ -267,7 +417,7 @@ a {
     width: 60px;
     height: 60px;
     background-color: #121313;
-    border: 1px solid var(--border);
+    border: 1px solid var(--mth-border);
     border-radius: 50%;
     display: flex;
     align-items: center;
