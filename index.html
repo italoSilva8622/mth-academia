@@ -17,7 +17,7 @@
             <div class="nav-header">
                 <a href="#" class="link-header">Inicio</a>
                 <a href="#about" class="link-header">Sobre nós</a>
-                <a href="#" class="link-header">Modalidades</a>
+                <a href="#modalidades" class="link-header">Modalidades</a>
                 <a href="#" class="link-header">Planos</a>
                 <a href="#" class="link-header">Outfit</a>
                 <a href="#" class="link-header">Contatos</a>
@@ -119,7 +119,57 @@
             </div>
         </section>
 
+        <section class="modalities" id="modalidades">
+            <div class="modalities-container">
 
+                <!-- Cabeçalho da Seção -->
+                <div class="modalities-header">
+                    <div class="modalities-eyebrow">
+                        <span>NOSSAS MODALIDADES</span>
+                        <div class="eyebrow-line"></div>
+                    </div>
+                    <h2>AULAS E EXTRAS</h2>
+
+                    <!-- Filtros por categoria -->
+                    <div class="modalities-tabs">
+                        <button class="tab-btn active" data-category="luta">AULAS DE LUTA</button>
+                        <button class="tab-btn" data-category="coletivas">AULAS COLETIVAS</button>
+                        <button class="tab-btn" data-category="extras">EXTRAS</button>
+                    </div>
+                </div>
+
+                <!-- Vitrine / Slider -->
+                <div class="modality-showcase">
+                    <div class="modality-media">
+                        <img id="modality-img" src="./assets/img/muay-thai.jpg"
+                            alt="Treino de Muay Thai na MTH Academia">
+                    </div>
+
+                    <div class="modality-info">
+                        <h3 id="modality-title">MUAY THAI</h3>
+                        <p id="modality-desc">
+                            O Muay Thai é uma arte marcial completa que desenvolve força, resistência, disciplina e
+                            autoconfiança. Com treinos dinâmicos e intensos, você melhora o condicionamento físico,
+                            aprende técnicas de defesa e supera seus limites em um ambiente seguro, motivador e
+                            preparado para todos os níveis.
+                        </p>
+                        <span id="modality-note" class="modality-note">* aula experimental gratuita · consulte
+                            horários</span>
+
+                        <a id="modality-cta" href="#matricule-se" class="modality-cta-btn">AGENDE SUA AULA</a>
+                    </div>
+                </div>
+
+                <!-- Setas de navegação no canto inferior direito -->
+                <div class="modality-controls">
+                    <button id="prev-modality" class="control-arrow" aria-label="Modalidade anterior">&#10094;</button>
+                    <button id="next-modality" class="control-arrow" aria-label="Próxima modalidade">&#10095;</button>
+                </div>
+
+            </div>
+        </section>
+
+        
 
     </main>
 
