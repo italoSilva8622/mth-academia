@@ -418,21 +418,22 @@ a {
 
 .number {
     display: block;
-    font-family: var(--statistic);
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-weight: 800;
     font-size: clamp(38px, 6vw, 72px);
+    color: var(--mth-white);
     letter-spacing: -.03em;
 }
 
 .description {
     margin-top: 10px;
-    font-family: var(--p);
+    font-family: var(--font-body);
     font-size: 12px;
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: .14em;
     text-transform: uppercase;
-    color: var(--text);
+    color: var(--mth-text-muted);
 }
 
 /* ---------------------------  Estilização da seção de Modalidades  ------------------------------------------------------------------------- */
@@ -465,7 +466,7 @@ a {
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--mth-text-muted);
+    color: var(--mth-red);
 }
 
 .eyebrow-line {
@@ -627,6 +628,244 @@ a {
     background-color: var(--mth-red);
 }
 
+/* ---------------------------  Estilização da seção de Planos  ------------------------------------------------------------------------- */
+.plans {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.plans-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.plans-header {
+    margin-bottom: 56px;
+}
+
+.plans-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.plans-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.plans-header h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+    margin-bottom: 14px;
+}
+
+.plans-subtitle {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--mth-text-muted);
+    max-width: 55ch;
+}
+
+/* Grid de 3 Cards */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+.plan-card {
+    position: relative;
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-radius: 12px;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(220, 38, 38, 0.5);
+}
+
+/* Card em Destaque (Plano Anual) */
+.plan-card-featured {
+    border: 2px solid var(--mth-red);
+    background: linear-gradient(180deg, rgba(220, 38, 38, 0.08) 0%, var(--mth-surface) 45%);
+    box-shadow: 0 20px 50px rgba(220, 38, 38, 0.18);
+}
+
+.plan-card-featured:hover {
+    border-color: var(--mth-red);
+    box-shadow: 0 25px 60px rgba(220, 38, 38, 0.3);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--mth-red);
+    color: var(--mth-white);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.plan-tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+    margin-bottom: 8px;
+}
+
+.plan-top h3 {
+    font-family: var(--font-title);
+    font-size: 34px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--mth-white);
+    margin-bottom: 10px;
+}
+
+.plan-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--mth-text-muted);
+    min-height: 44px;
+}
+
+/* Preço */
+.plan-price {
+    display: flex;
+    align-items: flex-start;
+    margin: 28px 0 6px;
+    padding-top: 24px;
+    border-top: 1px solid var(--mth-border);
+    color: var(--mth-white);
+}
+
+.plan-price .currency {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 8px;
+    margin-right: 4px;
+    color: var(--mth-text-muted);
+}
+
+.plan-price .amount {
+    font-family: var(--font-title);
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 0.9;
+}
+
+.plan-price .cents {
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 4px;
+}
+
+.plan-price .cents small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mth-text-muted);
+    margin-top: 4px;
+}
+
+.plan-installments {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--mth-text-muted);
+}
+
+/* Lista de Benefícios */
+.plan-features {
+    list-style: none;
+    margin: 28px 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+}
+
+.plan-features li {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--mth-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.plan-features .check {
+    color: var(--mth-red);
+    font-weight: 800;
+    font-size: 15px;
+}
+
+/* Botões dos Cards */
+.plan-btn {
+    width: 100%;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mth-border);
+    border-radius: 6px;
+    background-color: var(--mth-black);
+    color: var(--mth-white);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.plan-btn:hover {
+    border-color: var(--mth-red);
+    background-color: var(--mth-red);
+}
+
+.plan-btn-featured {
+    background-color: var(--mth-red);
+    border-color: var(--mth-red);
+}
+
+.plan-btn-featured:hover {
+    background-color: var(--mth-red-hover);
+    border-color: var(--mth-red-hover);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.55);
+}
 
 
 /* ---------------------------  Estilização do botão do whatsapp  ------------------------------------------------------------------------- */
