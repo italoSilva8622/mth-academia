@@ -112,23 +112,43 @@ document.addEventListener("click", (e) => {
     }
 });
 
+Object.values(modalidadesData).flat().forEach((item) => {
+    const imgPreload = new Image();
+    imgPreload.src = item.img;
+});
+
 function atualizarVitrine() {
     const lista = modalidadesData[categoriaAtual];
     const item = lista[indiceAtual];
 
     fecharPopover();
 
+    // 1. Faz o conteúdo atual sumir suavemente
     showcase.style.opacity = "0";
+    showcase.style.transform = "translateY(6px)";
+
     setTimeout(() => {
-        imgEl.src = item.img;
-        imgEl.alt = `${item.title} na MTH Academia`;
-        imgEl.style.objectPosition = item.position || "center"; // Se não tiver position definida, usa "center"
         titleEl.textContent = item.title;
         descEl.textContent = item.desc;
         noteEl.textContent = item.note;
+        imgEl.alt = `${item.title} na MTH Academia`;
+        imgEl.style.objectPosition = item.position || "center";
         preencherPopover(item);
-        showcase.style.opacity = "1";
-    }, 150);
+
+        // 2. Só revela a vitrine depois que a nova foto já estiver pronta
+        const revelar = () => {
+            showcase.style.opacity = "1";
+            showcase.style.transform = "translateY(0)";
+        };
+
+        imgEl.onload = revelar;
+        imgEl.src = item.img;
+
+        // Se a imagem já estiver em cache, revela imediatamente
+        if (imgEl.complete) {
+            revelar();
+        }
+    }, 200);
 }
 
 preencherPopover(modalidadesData[categoriaAtual][0]);
