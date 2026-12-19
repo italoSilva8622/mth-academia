@@ -1162,6 +1162,250 @@ a {
     box-shadow: 0 8px 25px rgba(220, 38, 38, 0.55);
 }
 
+/* ---------------------------  Estilização da seção de Contato e Mapa  ------------------------------------------------------------------------- */
+.contact {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.contact-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.contact-header {
+    margin-bottom: 48px;
+}
+
+.contact-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.contact-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.contact-header h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(36px, 4.8vw, 64px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+}
+
+/* Grid: Informações na esquerda + Mapa na direita */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-card {
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact-card:hover {
+    border-color: rgba(220, 38, 38, 0.5);
+    transform: translateX(4px);
+}
+
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    background-color: rgba(220, 38, 38, 0.12);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: var(--mth-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+    margin-bottom: 6px;
+}
+
+.contact-value,
+.contact-value-text {
+    display: inline-block;
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--mth-white);
+    line-height: 1.1;
+    margin-bottom: 4px;
+    transition: color 0.2s ease;
+}
+
+.contact-value:hover {
+    color: var(--mth-red);
+}
+
+.contact-sub {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mth-text-muted);
+}
+
+.contact-sub strong {
+    color: var(--mth-text);
+}
+
+.contact-route-btn {
+    margin-top: auto;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background-color: var(--mth-red);
+    color: var(--mth-white);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.contact-route-btn:hover {
+    background-color: var(--mth-red-hover);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.55);
+    transform: translateY(-2px);
+}
+
+/* Container do Mapa */
+.contact-map-wrapper {
+    position: relative;
+    min-height: 440px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--mth-border);
+    background-color: var(--mth-surface);
+}
+
+/* Deixa o Google Maps em modo escuro elegante */
+.contact-map {
+    width: 100%;
+    height: calc(100% + 160px); /* Aumenta a altura para compensar o recorte superior */
+    min-height: 600px;
+    margin-top: -155px; /* Empurra o card branco de endereço/avaliações para fora da área visível */
+    border: 0;
+    display: block;
+    filter: invert(90%) hue-rotate(180deg) contrast(95%) saturate(85%);
+}
+
+/* Marcador com a Logo da MTH centralizado sobre o local no mapa */
+.map-logo-pin {
+    position: absolute;
+    top: 27%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.25s ease;
+}
+
+.map-logo-pin:hover {
+    transform: translate(-50%, -106%) scale(1.04);
+}
+
+.pin-box {
+    position: relative;
+    z-index: 2;
+    background-color: var(--mth-black);
+    border: 2px solid var(--mth-red);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(220, 38, 38, 0.45);
+}
+
+.pin-box img {
+    width: 34px;
+    height: auto;
+    object-fit: contain;
+}
+
+.pin-box span {
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--mth-white);
+    white-space: nowrap;
+}
+
+/* Ponta inferior do pino */
+.pin-tip {
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 10px solid var(--mth-red);
+    margin-top: -1px;
+}
+
+/* Onda pulsante vermelha embaixo do pino */
+.pin-pulse {
+    position: absolute;
+    bottom: -8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: rgba(220, 38, 38, 0.65);
+    animation: pulsePin 2s infinite;
+    z-index: 1;
+}
+
+@keyframes pulsePin {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
 
 /* ---------------------------  Estilização do botão do whatsapp  ------------------------------------------------------------------------- */
 .whatsapp-float {
