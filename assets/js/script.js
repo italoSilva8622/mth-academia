@@ -14,8 +14,9 @@ const modalidadesData = {
         {
             title: "JIU-JITSU",
             desc: "Mais que defesa pessoal, o Jiu-Jitsu trabalha foco, respeito, estratégia e controle emocional. Contamos com tatame estruturado e turmas específicas tanto para adultos quanto para crianças, fortalecendo disciplina e confiança desde cedo.",
-            note: "* turma adulto · agende uma aula experimental",
-            img: "./assets/img/jiu-jitsu.jpg",
+            note: "* turma adulto e juvenil · agende uma aula experimental",
+            img: "./assets/img/jiu-jitsu(1).jpg",
+            position: "bottom 25%",
             schedules: [
                 { dia: "Seg a Sex", hora: "20h30" },
                 { dia: "Ter e Qui", hora: "12h00" }
