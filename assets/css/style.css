@@ -790,6 +790,139 @@ a {
     background-color: var(--mth-red);
 }
 
+/* Container dos botões lado a lado */
+.modality-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Botão secundário "Ver Horários" */
+.modality-schedule-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 24px;
+    border: 1px solid var(--mth-border);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--mth-text);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.modality-schedule-btn:hover,
+.modality-schedule-btn[aria-expanded="true"] {
+    border-color: var(--mth-white);
+    color: var(--mth-white);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Wrapper relativo para posicionar o Popover em cima do botão */
+.schedule-popover-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Caixinha Popover estilo Bootstrap */
+.schedule-popover {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    width: 290px;
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-red);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(220, 38, 38, 0.2);
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+/* Estado aberto */
+.schedule-popover.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Setinha do Popover apontando para o botão */
+.schedule-popover::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: var(--mth-red) transparent transparent transparent;
+}
+
+.popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--mth-border);
+}
+
+.popover-header span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.popover-close {
+    background: none;
+    border: none;
+    color: var(--mth-text-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.popover-close:hover {
+    color: var(--mth-white);
+}
+
+.popover-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.popover-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--mth-text);
+}
+
+.popover-list li strong {
+    color: var(--mth-white);
+    font-weight: 600;
+}
+
 /* ---------------------------  Estilização da seção de Planos  ------------------------------------------------------------------------- */
 .plans {
     border-top: 1px solid var(--mth-border);

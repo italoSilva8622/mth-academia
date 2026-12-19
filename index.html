@@ -18,7 +18,7 @@
                 <a href="#" class="link-header">Inicio</a>
                 <a href="#about" class="link-header">Sobre nós</a>
                 <a href="#modalidades" class="link-header">Modalidades</a>
-                <a href="#" class="link-header">Planos</a>
+                <a href="#matricule-se" class="link-header">Planos</a>
                 <a href="#" class="link-header">Outfit</a>
                 <a href="#" class="link-header">Contatos</a>
                 <a href="#" class="button-header">Matricule-se</a>
@@ -212,7 +212,35 @@
                         <span id="modality-note" class="modality-note">* aula experimental gratuita · consulte
                             horários</span>
 
-                        <a id="modality-cta" href="#matricule-se" class="modality-cta-btn">AGENDE SUA AULA</a>
+                        <div class="modality-actions">
+                            <a id="modality-cta" href="#matricule-se" class="modality-cta-btn">AGENDE SUA AULA</a>
+
+                            <!-- Wrapper do botão + caixinha Popover -->
+                            <div class="schedule-popover-wrapper">
+                                <button type="button" id="toggle-schedule" class="modality-schedule-btn"
+                                    aria-expanded="false">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    VER HORÁRIOS
+                                </button>
+
+                                <!-- Caixinha flutuante (Popover) -->
+                                <div id="schedule-popover" class="schedule-popover" role="tooltip">
+                                    <div class="popover-header">
+                                        <span id="popover-title">HORÁRIOS · MUAY THAI</span>
+                                        <button type="button" id="close-popover" class="popover-close"
+                                            aria-label="Fechar">&times;</button>
+                                    </div>
+                                    <ul id="popover-list" class="popover-list">
+                                        <!-- Preenchido dinamicamente pelo JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
