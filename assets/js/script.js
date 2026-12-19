@@ -3,7 +3,7 @@ const modalidadesData = {
     luta: [
         {
             title: "MUAY THAI",
-            desc: "O Muay Thai é uma arte marcial completa que desenvolve força, resistência, disciplina e autoconfiança. Com treinos dinâmicos e intensos, você melhora o condicionamento físico, aprende técnicas de defesa e supera seus limites em um ambiente seguro e motivador.",
+            desc: "O Muay Thai na MTH Academia é uma prática que oferece aos alunos a oprtunidade de desenvolver força, resistência e agilidade, enquanto aprendem uma arte marcial de impacto e rica em tradição. Conhecida como 'a arte das oito armas' devido ao uso combinado de punhos, cotovelos, joelhos e canelas, o Muay Thai é uma modalidade que traz benefícios físicos e mentais para todos os praticantes.",
             note: "* aula experimental gratuita · consulte horários",
             img: "./assets/img/muay-thai.jpg",
             schedules: [
@@ -13,7 +13,7 @@ const modalidadesData = {
         },
         {
             title: "JIU-JITSU",
-            desc: "Mais que defesa pessoal, o Jiu-Jitsu trabalha foco, respeito, estratégia e controle emocional. Contamos com tatame estruturado e turmas específicas tanto para adultos quanto para crianças, fortalecendo disciplina e confiança desde cedo.",
+            desc: "O Jiu-Jitsu na MTH Academia é uma prática que combina disciplina, técnica e condicionamento físico em um ambiente acolhedor e desafiador. As aulas são direcionadas a praticantes de todos os níveis, desde iniciantes que desejam conhecer a arte suave até lutadores experientes que buscam aprimorar suas habilidades.",
             note: "* turma adulto e juvenil · agende uma aula experimental",
             img: "./assets/img/jiu-jitsu(1).jpg",
             position: "bottom 25%",
@@ -24,7 +24,7 @@ const modalidadesData = {
         },
         {
             title: "JIU-JITSU KIDS",
-            desc: "Mais que defesa pessoal, o Jiu-Jitsu trabalha foco, respeito, estratégia e controle emocional. Contamos com tatame estruturado e turmas específicas tanto para adultos quanto para crianças, fortalecendo disciplina e confiança desde cedo.",
+            desc: "O Jiu-Jitsu Kids na MTH Academia é uma prática que combina disciplina, respeito e desenvolvimento motor em um ambiente seguro, lúdico e acolhedor. As aulas são direcionadas a crianças e jovens que desejam aprender os fundamentos da arte suave, promovendo autoconfiança, coordenação e socialização enquanto se divertem e criam hábitos saudáveis desde cedo.",
             note: "* turma infantil · agende uma aula experimental",
             img: "./assets/img/jiu-jitsu-kids.jpg",
             schedules: [
@@ -36,7 +36,7 @@ const modalidadesData = {
     coletivas: [
         {
             title: "MUSCULAÇÃO",
-            desc: "Equipamentos modernos e acompanhamento próximo de professores qualificados para hipertrofia, emagrecimento, fortalecimento muscular e qualidade de vida, com treinos adaptados ao seu objetivo e ritmo.",
+            desc: "A musculação na MTH Academia é uma atividade voltada para quem busca melhorar a saúde, alcançar condicionamento físico, aumentar a força ou definir o corpo de forma segura e eficiente. Com um ambiente bem equipado e profissional capacitados, a academia oferece programas de treino personalizados que se adaptam às necessidades, o objetivo e nível de cada aluno, seja ele inicinte ou experiente.",
             note: "* acompanhamento profissional em todos os horários",
             img: "./assets/img/musculacao.jpg",
             schedules: [
@@ -47,7 +47,7 @@ const modalidadesData = {
         },
         {
             title: "TREINO FUNCIONAL",
-            desc: "Aulas coletivas dinâmicas que combinam agilidade, força, coordenação e resistência cardiovascular. Ideal para quem busca queima calórica intensa e evolução constante em grupo.",
+            desc: "O Treino Funcional na MTH Academia é uma prática dinâmica que combina força, agilidade e resistência em um ambiente motivador e desafiador. As aulas são direcionadas a praticantes de todos os níveis, utilizando movimentos naturais do dia a dia para melhorar o condicionamento físico, a mobilidade e o gasto calórico, seja para quem está começando agora ou para quem busca complementar outras modalidades.",
             note: "* energia coletiva · para iniciantes e avançados",
             img: "./assets/img/funcional.webp",
             schedules: [
@@ -58,7 +58,7 @@ const modalidadesData = {
     extras: [
         {
             title: "ASSESSORIA DE CORRIDA",
-            desc: "Treinamento planejado para quem quer dar os primeiros passos na corrida ou bater recordes nos 5 km e 11 km. Parte da nossa tradicional família MTH Running em Fortaleza.",
+            desc: "A assessoria de corrida da MTH Academia é focada em oferecer suporte e orientação para atletas de todos os níveis, desde iniciantes até corredores experientes que buscam melhorar seu desempenho. Com uma equipe de profissionais qualificados, os treinos são planejados de forma personalizada, levando em conta o objetivo e as condições físicas de cada aluno.",
             note: "* treinos orientados e participação em provas de rua",
             img: "./assets/img/corrida.jpg",
             position: "center 20%",
