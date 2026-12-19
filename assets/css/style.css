@@ -264,6 +264,168 @@ a {
     box-shadow: 5px 10px 35px rgba(220, 38, 38, 0.9);
 }
 
+/* ---------------------------  Estilização da seção Por que a MTH  ------------------------------------------------------------------------- */
+.why-mth {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.why-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.why-header {
+    margin-bottom: 48px;
+}
+
+.why-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.why-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.why-header h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(36px, 4.8vw, 64px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+}
+
+/* Grid de 3 Cards */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.why-card {
+    position: relative;
+    min-height: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--mth-border);
+    background-color: var(--mth-surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Imagem de fundo do card */
+.why-card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.45);
+    transition: transform 0.55s ease, filter 0.35s ease;
+}
+
+/* Degradê escuro nos cards 1 e 2 */
+.why-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.15) 0%, rgba(10, 10, 12, 0.88) 65%, rgba(10, 10, 12, 0.98) 100%);
+    z-index: 1;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--mth-red-hover);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+
+.why-card:hover .why-card-bg {
+    transform: scale(1.08);
+    filter: brightness(0.58);
+}
+
+.why-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.why-number {
+    display: inline-block;
+    font-family: var(--font-title);
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--mth-red);
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.why-card:hover .why-number {
+    transform: translateX(4px);
+}
+
+.why-card-content h3 {
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+    margin-bottom: 10px;
+}
+
+.why-card-content p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--mth-text);
+}
+
+/* ---------------------------  Estilo exclusivo do 3º Card (Vermelho)  --------------------------- */
+.why-card-red {
+    border-color: var(--mth-red);
+    box-shadow: 0 15px 40px rgba(220, 38, 38, 0.25);
+}
+
+.why-card-red .why-card-bg {
+    filter: grayscale(100%) brightness(0.45);
+}
+
+.why-card-red::after {
+    background: linear-gradient(180deg, rgba(220, 38, 38, 0.55) 0%, rgba(185, 28, 28, 0.88) 55%, rgba(127, 29, 29, 0.98) 100%);
+}
+
+.why-card-red .why-number {
+    color: var(--mth-white);
+}
+
+.why-card-red .why-card-content p {
+    color: var(--mth-white);
+}
+
+.why-card-red:hover {
+    border-color: var(--mth-red-hover);
+    box-shadow: 0 22px 55px rgba(220, 38, 38, 0.5);
+}
+
+.why-card-red:hover .why-card-bg {
+    filter: grayscale(100%) brightness(0.6);
+}
+
 /* ---------------------------  Estilização da seção de about  ------------------------------------------------------------------------- */
 .about {
     border-top: 1px solid var(--mth-border);
