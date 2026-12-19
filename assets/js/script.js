@@ -8,6 +8,23 @@ window.addEventListener('scroll', () => {
     }
 })
 
+const observerSection = new IntersectionObserver((entry) => {
+    entry.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active')
+
+            observerSection.unobserve(entry.target)
+        }
+    })
+}, {
+    threshold: 0.02,
+    rootMargin: '0px 0px -20px 0px'
+})
+
+document.querySelectorAll('.reveal').forEach((section) => {
+    observerSection.observe(section)
+})
+
 
 /* Showcase da seção de modalidades e animações de botões de proximo e anterior */
 const modalidadesData = {
