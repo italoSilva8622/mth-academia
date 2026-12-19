@@ -201,7 +201,7 @@ closePopoverBtn.addEventListener("click", fecharPopover);
 
 // Fecha o popover ao clicar fora dele
 document.addEventListener("click", (e) => {
-    if (!schedulePopover.contains(e.target) && e.target !== toggleScheduleBtn) {
+    if (!schedulePopover.contains(e.target) && !toggleScheduleBtn.contains(e.target)) {
         fecharPopover();
     }
 });
