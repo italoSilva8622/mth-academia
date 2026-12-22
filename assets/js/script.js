@@ -151,7 +151,7 @@ const modalidadesData = {
         {
             title: "MUSCULAÇÃO",
             desc: "A musculação na MTH Academia é uma atividade voltada para quem busca melhorar a saúde, alcançar condicionamento físico, aumentar a força ou definir o corpo de forma segura e eficiente. Com um ambiente bem equipado e profissional capacitados, a academia oferece programas de treino personalizados que se adaptam às necessidades, o objetivo e nível de cada aluno, seja ele inicinte ou experiente.",
-            note: "* acompanhamento profissional em todos os horários",
+            note: "* acompanhamento profissional em todos os horários · agende uma aula experimental",
             img: "./assets/img/musculacao.jpg",
             schedules: [
                 { dia: "Seg a Sex", hora: "05h00 às 22h00" },
@@ -162,7 +162,7 @@ const modalidadesData = {
         {
             title: "TREINO FUNCIONAL",
             desc: "O Treino Funcional na MTH Academia é uma prática dinâmica que combina força, agilidade e resistência em um ambiente motivador e desafiador. As aulas são direcionadas a praticantes de todos os níveis, utilizando movimentos naturais do dia a dia para melhorar o condicionamento físico, a mobilidade e o gasto calórico, seja para quem está começando agora ou para quem busca complementar outras modalidades.",
-            note: "* energia coletiva · para iniciantes e avançados",
+            note: "* energia coletiva · para iniciantes e avançados · agende uma aula experimental",
             img: "./assets/img/funcional.webp",
             schedules: [
                 { dia: "Ter e Qui", hora: "19h00" }
@@ -173,7 +173,7 @@ const modalidadesData = {
         {
             title: "ASSESSORIA DE CORRIDA",
             desc: "A assessoria de corrida da MTH Academia é focada em oferecer suporte e orientação para atletas de todos os níveis, desde iniciantes até corredores experientes que buscam melhorar seu desempenho. Com uma equipe de profissionais qualificados, os treinos são planejados de forma personalizada, levando em conta o objetivo e as condições físicas de cada aluno.",
-            note: "* treinos orientados e participação em provas de rua",
+            note: "* treinos orientados e participação em provas de rua · agende uma aula experimental",
             img: "./assets/img/corrida.jpg",
             position: "center 20%",
             schedules: [
