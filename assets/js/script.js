@@ -1,3 +1,24 @@
+//Animação tipo progresso ao rola a página
+const scrollProgress = document.getElementById('scroll-progress');
+
+window.addEventListener('scroll', () => {
+    // Sua animação atual do header
+    if (window.scrollY > 50) {
+        header.classList.add('rolando');
+    } else {
+        header.classList.remove('rolando');
+    }
+
+    // Cálculo da porcentagem de rolagem da página
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    if (scrollProgress) {
+        scrollProgress.style.width = `${scrollPercent}%`;
+    }
+});
+
 //Animação do header ao rolar a página
 const header = document.querySelector('header')
 window.addEventListener('scroll', () => {
@@ -268,3 +289,6 @@ nextBtn.addEventListener("click", () => {
     indiceAtual = (indiceAtual + 1) % lista.length;
     atualizarVitrine();
 });
+
+//Atualização automática do ano do copywriter
+document.getElementById('ano-atual').textContent = new Date().getFullYear();
