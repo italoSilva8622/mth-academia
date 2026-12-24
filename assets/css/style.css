@@ -880,6 +880,181 @@ iframe {
     color: var(--mth-text-muted);
 }
 
+/* ---------------------------  Estilização da seção Estrutura (Bento Grid)  ------------------------------------------------------------------------- */
+.structure {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.structure-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.structure-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.structure-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.structure-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.structure-title-group h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(36px, 4.8vw, 62px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+    max-width: 680px;
+}
+
+.structure-subtitle {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mth-text-muted);
+    max-width: 44ch;
+}
+
+/* Bento Grid: 4 colunas x 2 linhas */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 250px;
+    gap: 20px;
+}
+
+.bento-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--mth-border);
+    background-color: var(--mth-surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Card principal ocupa 2 colunas e 2 linhas */
+.bento-featured {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.bento-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.6s ease, filter 0.35s ease;
+}
+
+/* Degradê escuro na base para leitura dos textos */
+.bento-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.08) 0%, rgba(10, 10, 12, 0.55) 55%, rgba(10, 10, 12, 0.94) 100%);
+    z-index: 1;
+}
+
+.bento-card:hover {
+    border-color: var(--mth-red);
+    box-shadow: 0 18px 40px rgba(220, 38, 38, 0.22);
+}
+
+.bento-card:hover img {
+    transform: scale(1.07);
+}
+
+/* Seta diagonal no canto superior direito */
+.bento-arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(10, 10, 12, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--mth-border);
+    color: var(--mth-white);
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bento-card:hover .bento-arrow {
+    background-color: var(--mth-red);
+    border-color: var(--mth-red);
+    transform: translate(2px, -2px);
+}
+
+/* Textos sobrepostos */
+.bento-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+}
+
+.bento-tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+    margin-bottom: 6px;
+}
+
+.bento-overlay h3 {
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--mth-white);
+}
+
+.bento-featured .bento-overlay h3 {
+    font-size: clamp(32px, 3vw, 44px);
+    margin-bottom: 8px;
+}
+
+.bento-overlay p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--mth-text);
+    max-width: 46ch;
+}
+
 /* ---------------------------  Estilização da seção de Modalidades  ------------------------------------------------------------------------- */
 .modalities {
     border-top: 1px solid var(--mth-border);
