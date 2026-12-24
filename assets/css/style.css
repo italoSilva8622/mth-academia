@@ -1875,6 +1875,232 @@ iframe {
     padding-top: 16px;
 }
 
+/* ---------------------------  Estilização da seção de Avaliações de Alunos  ------------------------------------------------------------------------- */
+.reviews {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.reviews-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.reviews-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.reviews-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.reviews-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.reviews-title-group h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(36px, 4.8vw, 64px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+}
+
+/* Selo de Nota do Google */
+.google-rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-radius: 12px;
+    padding: 14px 22px;
+}
+
+.rating-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-right: 16px;
+    border-right: 1px solid var(--mth-border);
+}
+
+.rating-score strong {
+    font-family: var(--font-title);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 0.95;
+    color: var(--mth-white);
+}
+
+.rating-stars {
+    color: #FBBF24;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.rating-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.rating-info span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mth-white);
+}
+
+.rating-info small {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--mth-text-muted);
+    margin-top: 2px;
+}
+
+/* Grid de 3 Cards */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.review-card {
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-radius: 12px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(220, 38, 38, 0.55);
+}
+
+.review-card-featured {
+    border-color: rgba(220, 38, 38, 0.65);
+    background: linear-gradient(180deg, rgba(220, 38, 38, 0.08) 0%, var(--mth-surface) 60%);
+}
+
+.review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.review-stars {
+    color: #FBBF24;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.review-tag {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+    background-color: rgba(220, 38, 38, 0.12);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    padding: 4px 10px;
+    border-radius: 50px;
+}
+
+.review-text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--mth-text);
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--mth-border);
+}
+
+.author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--mth-black);
+    border: 1px solid var(--mth-red);
+    color: var(--mth-white);
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.review-author strong {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mth-white);
+}
+
+.review-author span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--mth-text-muted);
+}
+
+/* Link inferior */
+.reviews-footer {
+    margin-top: 32px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.reviews-google-link {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mth-text-muted);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.reviews-google-link:hover {
+    color: var(--mth-red);
+    transform: translateX(4px);
+}
+
 /* ---------------------------  Estilização da seção Outfit (Exclusivo na Academia)  ------------------------------------------------------------------------- */
 .outfit {
     border-top: 1px solid var(--mth-border);
