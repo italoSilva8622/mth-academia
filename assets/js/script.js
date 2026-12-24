@@ -434,5 +434,107 @@ faqItems.forEach((item) => {
 });
 
 
+// Horários reais por modalidade para preencher o <select> do formulário
+const horariosPorModalidade = {
+    "Musculação": [
+        "Seg a Sex · Manhã (05h00 às 12h00)",
+        "Seg a Sex · Tarde (12h00 às 18h00)",
+        "Seg a Sex · Noite (18h00 às 22h00)",
+        "Sábado (07h00 às 14h00)",
+        "Domingo (08h00 às 12h00)"
+    ],
+    "Muay Thai": [
+        "Seg, Qua e Sex · 07h00",
+        "Seg, Qua e Sex · 18h00",
+        "Seg, Qua e Sex · 19h00"
+    ],
+    "Jiu-Jitsu Adulto": [
+        "Seg a Sex · 20h30",
+        "Ter e Qui · 12h00"
+    ],
+    "Jiu-Jitsu Kids": [
+        "Ter e Qui · 17h30",
+        "Qua e Sex · 09h00"
+    ],
+    "Treino Funcional": [
+        "Ter e Qui · 19h00"
+    ],
+    "Assessoria de Corrida": [
+        "Qui e Sáb · 05h30"
+    ]
+};
+
+const modalityCtaBtn = document.getElementById("modality-cta");
+const trialModalitySelect = document.getElementById("trial-modality");
+const trialShiftSelect = document.getElementById("trial-shift");
+const trialNameInput = document.getElementById("trial-name");
+const trialForm = document.getElementById("trial-form");
+
+// Função que atualiza as opções de horário conforme a modalidade selecionada
+function atualizarHorariosFormulario(modalidadeSelecionada) {
+    if (!trialShiftSelect) return;
+
+    const listaHorarios = horariosPorModalidade[modalidadeSelecionada] || ["Consultar horário na recepção"];
+    trialShiftSelect.innerHTML = listaHorarios
+        .map(horario => `<option value="${horario}">${horario}</option>`)
+        .join("");
+}
+
+// Atualiza os horários sempre que o usuário trocar a modalidade manualmente no <select>
+if (trialModalitySelect) {
+    trialModalitySelect.addEventListener("change", (e) => {
+        atualizarHorariosFormulario(e.target.value);
+    });
+
+    // Inicializa com os horários da primeira opção ao carregar a página
+    atualizarHorariosFormulario(trialModalitySelect.value);
+}
+
+// Preenche modalidade e horários ao clicar em "AGENDE SUA AULA" na seção de Modalidades
+const mapaModalidadesSelect = {
+    "MUAY THAI": "Muay Thai",
+    "JIU-JITSU": "Jiu-Jitsu Adulto",
+    "JIU-JITSU KIDS": "Jiu-Jitsu Kids",
+    "MUSCULAÇÃO": "Musculação",
+    "TREINO FUNCIONAL": "Treino Funcional",
+    "ASSESSORIA DE CORRIDA": "Assessoria de Corrida"
+};
+
+if (modalityCtaBtn && trialModalitySelect) {
+    modalityCtaBtn.addEventListener("click", () => {
+        const modalidadeAtual = modalidadesData[categoriaAtual][indiceAtual].title;
+        const valorSelect = mapaModalidadesSelect[modalidadeAtual];
+
+        if (valorSelect) {
+            trialModalitySelect.value = valorSelect;
+            atualizarHorariosFormulario(valorSelect);
+        }
+
+        setTimeout(() => {
+            if (trialNameInput) {
+                trialNameInput.focus();
+            }
+        }, 600);
+    });
+}
+
+// Envio do formulário para o WhatsApp da MTH Academia com modalidade e horário exato
+if (trialForm) {
+    trialForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const nome = trialNameInput.value.trim();
+        const modalidade = trialModalitySelect.value;
+        const horario = trialShiftSelect.value;
+
+        const mensagem = `Olá! Meu nome é *${nome}*. Vim pelo site da MTH Academia e gostaria de agendar minha *1ª aula experimental gratuita* de *${modalidade}* no horário: *${horario}*.`;
+        const urlWhatsApp = `https://wa.me{encodeURIComponent(mensagem)}`;
+
+        window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+    });
+}
+
+
+
 //Atualização automática do ano do copywriter
 document.getElementById('ano-atual').textContent = new Date().getFullYear();
