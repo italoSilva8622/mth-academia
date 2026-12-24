@@ -45,13 +45,17 @@ Desenvolvido com foco em **performance, conversão e identidade visual forte** (
 ## 📁 Estrutura de Pastas
 
 ```text
-MTH-Academia/
-├── index.html          # Estrutura principal da página
-├── style.css           # Estilização, variáveis, grid e animações
-├── script.js           # Interatividade, vitrine, contadores e observers
+italosilva8622-mth-academia/
+├── index.html              # Estrutura principal da página
+├── README.md               # Documentação do projeto
+├── Anotações.txt           # Notas e rascunhos de desenvolvimento
 └── assets/
-    └── img/            # Logotipos, fotos da equipe, modalidades e feed
-        └── outfit/     # Imagens da linha MTH Wear
+    ├── css/
+    │   └── style.css       # Estilização, variáveis, grid e animações
+    ├── js/
+    │   └── script.js       # Interatividade, vitrine, contadores e observers
+    └── img/                # Logotipos, fotos da equipe, modalidades e feed
+        └── outfit/         # Imagens da linha MTH Wear
 ```
 
 ---
