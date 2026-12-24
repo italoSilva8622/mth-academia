@@ -290,5 +290,24 @@ nextBtn.addEventListener("click", () => {
     atualizarVitrine();
 });
 
+// Abre a categoria e modalidade exata ao clicar nos links do Footer
+document.querySelectorAll(".footer-modality-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        const cat = link.dataset.cat;
+        const idx = Number(link.dataset.idx);
+
+        // Atualiza o botão da aba (pill) ativo
+        tabBtns.forEach((b) => {
+            b.classList.toggle("active", b.dataset.category === cat);
+        });
+
+        // Define a categoria e o índice exato e atualiza a vitrine
+        categoriaAtual = cat;
+        indiceAtual = idx;
+        atualizarVitrine();
+    });
+});
+
+
 //Atualização automática do ano do copywriter
 document.getElementById('ano-atual').textContent = new Date().getFullYear();
