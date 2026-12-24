@@ -8,6 +8,8 @@
 > **Corpo em movimento, mente blindada.**  
 > Landing page oficial da **MTH Academia**, referência em musculação, artes marciais e treinamento funcional nos bairros Parque Montenegro II e Prefeito José Walter, em Fortaleza/CE.
 
+🔗 **Acesse o projeto online:** [italosilva8622.github.io/mth-academia](https://italosilva8622.github.io/mth-academia/)
+
 ---
 
 ## 📋 Sobre o Projeto
