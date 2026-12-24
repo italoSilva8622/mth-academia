@@ -1444,6 +1444,192 @@ iframe {
     box-shadow: 0 8px 25px rgba(220, 38, 38, 0.55);
 }
 
+/* ---------------------------  Estilização da seção FAQ (Perguntas Frequentes)  ------------------------------------------------------------------------- */
+.faq {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.faq-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.faq-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.faq-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.faq-header h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+    margin-bottom: 16px;
+}
+
+.faq-subtitle {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--mth-text-muted);
+    max-width: 42ch;
+    margin-bottom: 32px;
+}
+
+/* Caixinha de suporte na coluna esquerda */
+.faq-support-box {
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-left: 3px solid var(--mth-red);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 360px;
+}
+
+.faq-support-box span {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mth-white);
+}
+
+.faq-wa-btn {
+    padding: 12px 22px;
+    border-radius: 6px;
+    background-color: var(--mth-red);
+    color: var(--mth-white);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.faq-wa-btn:hover {
+    background-color: var(--mth-red-hover);
+    transform: translateY(-2px);
+}
+
+/* Acordeão de Perguntas */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-item {
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.faq-item.active,
+.faq-item:hover {
+    border-color: rgba(220, 38, 38, 0.55);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px 24px;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mth-white);
+    cursor: pointer;
+}
+
+.faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--mth-black);
+    border: 1px solid var(--mth-border);
+    color: var(--mth-red);
+    font-size: 18px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    background-color: var(--mth-red);
+    border-color: var(--mth-red);
+    color: var(--mth-white);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 24px;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 220px;
+    padding: 0 24px 22px;
+}
+
+.faq-answer p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--mth-text-muted);
+    border-top: 1px solid var(--mth-border);
+    padding-top: 16px;
+}
+
+/* Responsivo */
+@media (max-width: 920px) {
+    .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .faq-support-box {
+        max-width: 100%;
+    }
+}
+
 /* ---------------------------  Estilização da seção Outfit (Exclusivo na Academia)  ------------------------------------------------------------------------- */
 .outfit {
     border-top: 1px solid var(--mth-border);

@@ -308,6 +308,29 @@ document.querySelectorAll(".footer-modality-link").forEach((link) => {
     });
 });
 
+// Acordeão da seção FAQ (Perguntas Frequentes)
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach((item) => {
+    const questionBtn = item.querySelector(".faq-question");
+
+    questionBtn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("active");
+
+        // Fecha todas as outras perguntas
+        faqItems.forEach((el) => {
+            el.classList.remove("active");
+            el.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+        });
+
+        // Se a clicada estava fechada, abre ela
+        if (!isOpen) {
+            item.classList.add("active");
+            questionBtn.setAttribute("aria-expanded", "true");
+        }
+    });
+});
+
 
 //Atualização automática do ano do copywriter
 document.getElementById('ano-atual').textContent = new Date().getFullYear();
