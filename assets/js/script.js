@@ -290,6 +290,108 @@ nextBtn.addEventListener("click", () => {
     atualizarVitrine();
 });
 
+
+// Calculadora Interativa de Objetivo
+const goalBtns = document.querySelectorAll("#goal-options .calc-option-btn");
+const levelBtns = document.querySelectorAll("#level-options .calc-option-btn");
+const daysSlider = document.getElementById("days-slider");
+const daysDisplay = document.getElementById("days-display");
+
+const resultTitle = document.getElementById("result-title");
+const resultDesc = document.getElementById("result-desc");
+const resultSplit = document.getElementById("result-split");
+const resultFocus = document.getElementById("result-focus");
+const resultWaBtn = document.getElementById("result-wa-btn");
+
+let selectedGoal = "emagrecimento";
+let selectedLevel = "iniciante";
+let selectedDays = 4;
+
+const recomendacoesMTH = {
+    emagrecimento: {
+        title: "MUSCULAÇÃO + MUAY THAI",
+        desc: "A combinação perfeita para acelerar o gasto calórico, definir a musculatura e ganhar condicionamento físico rápido sem cair na rotina.",
+        focus: "Queima Calórica & Tônus",
+        labelWa: "Emagrecimento & Definição"
+    },
+    hipertrofia: {
+        title: "MUSCULAÇÃO FOCADA",
+        desc: "Treinamento estruturado com progressão de carga e acompanhamento próximo dos nossos professores para ganho sólido de força e massa muscular.",
+        focus: "Força & Hipertrofia",
+        labelWa: "Hipertrofia"
+    },
+    lutas: {
+        title: "MUAY THAI & JIU-JITSU",
+        desc: "Desenvolva reflexo, defesa pessoal, autoconfiança e disciplina no tatame com turmas dinâmicas para todos os níveis.",
+        focus: "Técnica, Foco & Defesa",
+        labelWa: "Artes Marciais (Muay Thai / Jiu-Jitsu)"
+    },
+    condicionamento: {
+        title: "FUNCIONAL + CORRIDA",
+        desc: "Treinos dinâmicos aliados à Assessoria MTH Running para melhorar seu fôlego, agilidade e desempenho nos 5km e 11km.",
+        focus: "Fôlego & Resistência",
+        labelWa: "Condicionamento & Corrida"
+    }
+};
+
+function atualizarCalculadora() {
+    const rec = recomendacoesMTH[selectedGoal];
+    daysDisplay.textContent = `${selectedDays}x por semana`;
+
+    let divisao = "";
+    if (selectedGoal === "emagrecimento") {
+        const diasLuta = selectedDays >= 4 ? 2 : 1;
+        divisao = `${selectedDays - diasLuta}x Musculação · ${diasLuta}x Luta/Funcional`;
+    } else if (selectedGoal === "hipertrofia") {
+        divisao = selectedDays >= 5 ? "Divisão ABCDE (5x a 7x)" : `Treino Full Body / AB (${selectedDays}x)`;
+    } else if (selectedGoal === "lutas") {
+        divisao = `${selectedDays}x Tatame + Mobilidade`;
+    } else {
+        divisao = `${Math.ceil(selectedDays / 2)}x Funcional · ${Math.floor(selectedDays / 2)}x Corrida`;
+    }
+
+    if (selectedLevel === "iniciante") {
+        divisao += " (Adaptação)";
+    }
+
+    resultTitle.textContent = rec.title;
+    resultDesc.textContent = rec.desc;
+    resultSplit.textContent = divisao;
+    resultFocus.textContent = rec.focus;
+
+    const msg = `Olá! Fiz o teste no site da MTH Academia. Meu objetivo é ${rec.labelWa} (nível ${selectedLevel}, ${selectedDays}x na semana) e quero agendar minha aula experimental gratuita!`;
+    resultWaBtn.href = `https://wa.me{encodeURIComponent(msg)}`;
+}
+
+goalBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        goalBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGoal = btn.dataset.value;
+        atualizarCalculadora();
+    });
+});
+
+levelBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        levelBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLevel = btn.dataset.value;
+        atualizarCalculadora();
+    });
+});
+
+if (daysSlider) {
+    daysSlider.addEventListener("input", (e) => {
+        selectedDays = Number(e.target.value);
+        atualizarCalculadora();
+    });
+}
+
+atualizarCalculadora();
+
+
+
 // Abre a categoria e modalidade exata ao clicar nos links do Footer
 document.querySelectorAll(".footer-modality-link").forEach((link) => {
     link.addEventListener("click", () => {

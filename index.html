@@ -402,6 +402,109 @@
             </div>
         </section>
 
+        <!-- ---------------------------  Seção Calculadora Interativa de Objetivo  ------------------------------------------------------------------------- -->
+        <section class="goal-calc" id="calculadora">
+            <div class="calc-container">
+
+                <!-- Cabeçalho da Seção -->
+                <div class="calc-header">
+                    <div class="calc-eyebrow">
+                        <span>FERRAMENTA INTERATIVA</span>
+                        <div class="eyebrow-line"></div>
+                    </div>
+                    <h2>DESCUBRA SEU TREINO IDEAL NA MTH</h2>
+                    <p class="calc-subtitle">
+                        Selecione seu objetivo, nível atual e disponibilidade para ver a combinação de modalidades
+                        recomendada para você.
+                    </p>
+                </div>
+
+                <!-- Layout em 2 Colunas: Controles na Esquerda + Resultado na Direita -->
+                <div class="calc-box">
+
+                    <!-- Coluna Esquerda: Inputs -->
+                    <div class="calc-inputs">
+
+                        <!-- Pergunta 1: Objetivo -->
+                        <div class="calc-group">
+                            <label class="calc-label">1. QUAL É O SEU OBJETIVO PRINCIPAL?</label>
+                            <div class="calc-options" id="goal-options">
+                                <button type="button" class="calc-option-btn active"
+                                    data-value="emagrecimento">Emagrecimento & Definição</button>
+                                <button type="button" class="calc-option-btn" data-value="hipertrofia">Ganho de Massa
+                                    (Hipertrofia)</button>
+                                <button type="button" class="calc-option-btn" data-value="lutas">Defesa Pessoal &
+                                    Disciplina</button>
+                                <button type="button" class="calc-option-btn" data-value="condicionamento">Resistência &
+                                    Corrida</button>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 2: Nível -->
+                        <div class="calc-group">
+                            <label class="calc-label">2. QUAL É O SEU NÍVEL ATUAL?</label>
+                            <div class="calc-options" id="level-options">
+                                <button type="button" class="calc-option-btn active" data-value="iniciante">Iniciante /
+                                    Parado há um tempo</button>
+                                <button type="button" class="calc-option-btn" data-value="intermediario">Já treino
+                                    regularmente</button>
+                                <button type="button" class="calc-option-btn" data-value="avancado">Avançado / Alta
+                                    performance</button>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 3: Dias na semana (Slider) -->
+                        <div class="calc-group">
+                            <div class="calc-slider-header">
+                                <label for="days-slider" class="calc-label">3. QUANTOS DIAS POR SEMANA VOCÊ PODE
+                                    TREINAR?</label>
+                                <span id="days-display" class="days-badge">4x por semana</span>
+                            </div>
+                            <input type="range" id="days-slider" min="2" max="7" value="4" class="calc-range">
+                            <div class="range-marks">
+                                <span>2 dias</span>
+                                <span>4 dias</span>
+                                <span>7 dias (Dom a Dom)</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Coluna Direita: Card de Resultado Dinâmico -->
+                    <div class="calc-result" id="calc-result-card">
+                        <span class="result-tag">RECOMENDAÇÃO PERSONALIZADA</span>
+                        <h3 id="result-title">MUSCULAÇÃO + MUAY THAI</h3>
+                        <p id="result-desc" class="result-desc">
+                            A combinação perfeita para acelerar o gasto calórico, definir a musculatura e ganhar
+                            condicionamento físico rápido sem cair na rotina.
+                        </p>
+
+                        <div class="result-metrics">
+                            <div class="metric-box">
+                                <span>DIVISÃO SUGERIDA</span>
+                                <strong id="result-split">3x Musculação · 1x Luta/Funcional</strong>
+                            </div>
+                            <div class="metric-box">
+                                <span>FOCO DO TREINO</span>
+                                <strong id="result-focus">Queima Calórica & Tônus</strong>
+                            </div>
+                        </div>
+
+                        <p class="result-disclaimer">* Sugestão orientativa. Nossos professores montam sua ficha
+                            personalizada na avaliação presencial.</p>
+
+                        <a id="result-wa-btn"
+                            href="https://wa.me! Fiz o teste no site da MTH e meu objetivo é Emagrecimento (4x na semana). Quero agendar minha aula experimental!"
+                            target="_blank" rel="noopener noreferrer" class="result-cta-btn">
+                            AGENDAR ESSE TREINO GRÁTIS
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
         <section class="plans reveal" id="matricule-se">
             <div class="plans-container">
 
@@ -509,7 +612,6 @@
             </div>
         </section>
 
-        <!-- ---------------------------  Seção de Perguntas Frequentes (FAQ)  ------------------------------------------------------------------------- -->
         <section class="faq" id="faq">
             <div class="faq-container">
 
@@ -614,7 +716,6 @@
                 </div>
             </div>
         </section>
-
 
         <section class="outfit reveal" id="outfit">
             <div class="outfit-container">
@@ -823,7 +924,6 @@
 
             </div>
         </section>
-
 
         <section class="contact reveal" id="contato">
             <div class="contact-container">
