@@ -2520,6 +2520,167 @@ iframe {
     transform: translateX(4px);
 }
 
+/* ---------------------------  Estilização da seção Eventos & Comunidade  ------------------------------------------------------------------------- */
+.events {
+    border-top: 1px solid var(--mth-border);
+    background-color: var(--mth-black);
+}
+
+.events-container {
+    max-width: 1360px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.events-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.events-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.events-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+}
+
+.events-title-group h2 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(36px, 4.8vw, 62px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--mth-white);
+}
+
+.events-subtitle {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mth-text-muted);
+    max-width: 46ch;
+}
+
+/* Grid de 3 Eventos */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+.event-card {
+    background-color: var(--mth-surface);
+    border: 1px solid var(--mth-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--mth-red);
+    box-shadow: 0 18px 40px rgba(220, 38, 38, 0.22);
+}
+
+.event-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #18181d;
+    border-bottom: 1px solid var(--mth-border);
+}
+
+.event-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+}
+
+.event-card:hover .event-img-box img {
+    transform: scale(1.07);
+}
+
+.event-tag-date {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 2;
+    background-color: var(--mth-red);
+    color: var(--mth-white);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.event-content {
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.event-content h3 {
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--mth-white);
+    margin-bottom: 10px;
+}
+
+.event-content p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--mth-text-muted);
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.event-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mth-red);
+    padding-top: 16px;
+    border-top: 1px solid var(--mth-border);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.event-link:hover {
+    color: var(--mth-white);
+    transform: translateX(4px);
+}
+
 /* ---------------------------  Estilização da seção MTH nas Redes  ------------------------------------------------------------------------- */
 .social-feed {
     border-top: 1px solid var(--mth-border);
