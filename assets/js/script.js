@@ -360,7 +360,7 @@ function atualizarCalculadora() {
     resultFocus.textContent = rec.focus;
 
     const msg = `Olá! Fiz o teste no site da MTH Academia. Meu objetivo é ${rec.labelWa} (nível ${selectedLevel}, ${selectedDays}x na semana) e quero agendar minha aula experimental gratuita!`;
-    resultWaBtn.href = `https://wa.me{encodeURIComponent(msg)}`;
+    resultWaBtn.href = `https://wa.me/5585996903254?text=${encodeURIComponent(msg)}`;
 }
 
 goalBtns.forEach((btn) => {
@@ -528,7 +528,7 @@ if (trialForm) {
         const horario = trialShiftSelect.value;
 
         const mensagem = `Olá! Meu nome é *${nome}*. Vim pelo site da MTH Academia e gostaria de agendar minha *1ª aula experimental gratuita* de *${modalidade}* no horário: *${horario}*.`;
-        const urlWhatsApp = `https://wa.me{encodeURIComponent(mensagem)}`;
+        const urlWhatsApp = `https://wa.me/5585996903254?text=${encodeURIComponent(mensagem)}`;
 
         window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
     });
