@@ -19,6 +19,7 @@ window.addEventListener('scroll', () => {
     }
 });
 
+
 //Animação do header ao rolar a página
 const header = document.querySelector('header')
 window.addEventListener('scroll', () => {
@@ -28,6 +29,7 @@ window.addEventListener('scroll', () => {
         header.classList.remove('rolando')
     }
 })
+
 
 //Animação das sections ao rolar a página
 const observerSection = new IntersectionObserver((entry) => {
@@ -46,6 +48,7 @@ const observerSection = new IntersectionObserver((entry) => {
 document.querySelectorAll('.reveal').forEach((section) => {
     observerSection.observe(section)
 })
+
 
 //Animação dos números da section statistic 
 const sectionNumber = document.getElementById('section-number')
@@ -391,25 +394,6 @@ if (daysSlider) {
 atualizarCalculadora();
 
 
-
-// Abre a categoria e modalidade exata ao clicar nos links do Footer
-document.querySelectorAll(".footer-modality-link").forEach((link) => {
-    link.addEventListener("click", () => {
-        const cat = link.dataset.cat;
-        const idx = Number(link.dataset.idx);
-
-        // Atualiza o botão da aba (pill) ativo
-        tabBtns.forEach((b) => {
-            b.classList.toggle("active", b.dataset.category === cat);
-        });
-
-        // Define a categoria e o índice exato e atualiza a vitrine
-        categoriaAtual = cat;
-        indiceAtual = idx;
-        atualizarVitrine();
-    });
-});
-
 // Acordeão da seção FAQ (Perguntas Frequentes)
 const faqItems = document.querySelectorAll(".faq-item");
 
@@ -431,6 +415,36 @@ faqItems.forEach((item) => {
             questionBtn.setAttribute("aria-expanded", "true");
         }
     });
+});
+
+
+// Seleção de tamanho interativa na seção Outfit
+document.querySelectorAll(".outfit-card").forEach((card) => {
+    const selector = card.querySelector(".outfit-sizes-selector");
+    const btnWhatsApp = card.querySelector(".outfit-btn");
+    if (!selector || !btnWhatsApp) return;
+
+    const peca = selector.dataset.piece;
+    const pills = selector.querySelectorAll(".size-pill");
+
+    const atualizarLinkOutfit = (tamanho) => {
+        const msg = `Olá! Vim pelo site da MTH Academia e gostaria de saber se tem a peça *${peca}* no tamanho *${tamanho}* disponível na recepção da MTH Academia.`;
+        btnWhatsApp.href = `https://wa.me/5585996903254?text=${encodeURIComponent(msg)}`;
+    };
+
+    pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+            pills.forEach(p => p.classList.remove("active"));
+            pill.classList.add("active");
+            atualizarLinkOutfit(pill.textContent.trim());
+        });
+    });
+
+    // Inicializa com o tamanho ativo padrão (M)
+    const ativoInicial = selector.querySelector(".size-pill.active");
+    if (ativoInicial) {
+        atualizarLinkOutfit(ativoInicial.textContent.trim());
+    }
 });
 
 
@@ -534,6 +548,24 @@ if (trialForm) {
     });
 }
 
+
+// Abre a categoria e modalidade exata ao clicar nos links do Footer
+document.querySelectorAll(".footer-modality-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        const cat = link.dataset.cat;
+        const idx = Number(link.dataset.idx);
+
+        // Atualiza o botão da aba (pill) ativo
+        tabBtns.forEach((b) => {
+            b.classList.toggle("active", b.dataset.category === cat);
+        });
+
+        // Define a categoria e o índice exato e atualiza a vitrine
+        categoriaAtual = cat;
+        indiceAtual = idx;
+        atualizarVitrine();
+    });
+});
 
 
 //Atualização automática do ano do copywriter
