@@ -448,63 +448,177 @@ document.querySelectorAll(".outfit-card").forEach((card) => {
 });
 
 
-// Horários reais por modalidade para preencher o <select> do formulário
-const horariosPorModalidade = {
-    "Musculação": [
-        "Seg a Sex · Manhã (05h00 às 12h00)",
-        "Seg a Sex · Tarde (12h00 às 18h00)",
-        "Seg a Sex · Noite (18h00 às 22h00)",
-        "Sábado (07h00 às 14h00)",
-        "Domingo (08h00 às 12h00)"
-    ],
-    "Muay Thai": [
-        "Seg, Qua e Sex · 07h00",
-        "Seg, Qua e Sex · 18h00",
-        "Seg, Qua e Sex · 19h00"
-    ],
-    "Jiu-Jitsu Adulto": [
-        "Seg a Sex · 20h30",
-        "Ter e Qui · 12h00"
-    ],
-    "Jiu-Jitsu Kids": [
-        "Ter e Qui · 17h30",
-        "Qua e Sex · 09h00"
-    ],
-    "Treino Funcional": [
-        "Ter e Qui · 19h00"
-    ],
-    "Assessoria de Corrida": [
-        "Qui e Sáb · 05h30"
-    ]
-};
-
 const modalityCtaBtn = document.getElementById("modality-cta");
 const trialModalitySelect = document.getElementById("trial-modality");
+const trialDateSelect = document.getElementById("trial-date");
 const trialShiftSelect = document.getElementById("trial-shift");
 const trialNameInput = document.getElementById("trial-name");
 const trialForm = document.getElementById("trial-form");
 
-// Função que atualiza as opções de horário conforme a modalidade selecionada
-function atualizarHorariosFormulario(modalidadeSelecionada) {
-    if (!trialShiftSelect) return;
+// Cada horário agora é um objeto com { texto, limiteHora } (limiteHora = hora em que o turno/aula encerra)
+const agendaModalidades = {
+    "Musculação": {
+        diasPermitidos: [0, 1, 2, 3, 4, 5, 6],
+        horariosPorDia: {
+            0: [{ texto: "Domingo · Horário Único (08h00 às 12h00)", limiteHora: 12 }],
+            6: [{ texto: "Sábado · Horário Único (07h00 às 14h00)", limiteHora: 14 }],
+            padrao: [
+                { texto: "Manhã (05h00 às 12h00)", limiteHora: 12 },
+                { texto: "Tarde (12h00 às 18h00)", limiteHora: 18 },
+                { texto: "Noite (18h00 às 22h00)", limiteHora: 22 }
+            ]
+        }
+    },
+    "Muay Thai": {
+        diasPermitidos: [1, 3, 5],
+        horariosPorDia: {
+            padrao: [
+                { texto: "Manhã · 07h00", limiteHora: 7 },
+                { texto: "Noite · 18h00", limiteHora: 18 },
+                { texto: "Noite · 19h00", limiteHora: 19 }
+            ]
+        }
+    },
+    "Jiu-Jitsu Adulto": {
+        diasPermitidos: [1, 2, 3, 4, 5],
+        horariosPorDia: {
+            1: [{ texto: "Noite · 20h30", limiteHora: 20.5 }],
+            2: [
+                { texto: "Tarde · 12h00", limiteHora: 12 },
+                { texto: "Noite · 20h30", limiteHora: 20.5 }
+            ],
+            3: [{ texto: "Noite · 20h30", limiteHora: 20.5 }],
+            4: [
+                { texto: "Tarde · 12h00", limiteHora: 12 },
+                { texto: "Noite · 20h30", limiteHora: 20.5 }
+            ],
+            5: [{ texto: "Noite · 20h30", limiteHora: 20.5 }]
+        }
+    },
+    "Jiu-Jitsu Kids": {
+        diasPermitidos: [2, 3, 4, 5],
+        horariosPorDia: {
+            2: [{ texto: "Tarde · 17h30", limiteHora: 17.5 }],
+            3: [{ texto: "Manhã · 09h00", limiteHora: 9 }],
+            4: [{ texto: "Tarde · 17h30", limiteHora: 17.5 }],
+            5: [{ texto: "Manhã · 09h00", limiteHora: 9 }]
+        }
+    },
+    "Treino Funcional": {
+        diasPermitidos: [2, 4],
+        horariosPorDia: {
+            padrao: [{ texto: "Noite · 19h00", limiteHora: 19 }]
+        }
+    },
+    "Assessoria de Corrida": {
+        diasPermitidos: [4, 6],
+        horariosPorDia: {
+            padrao: [{ texto: "Manhã · 05h30 (Saída MTH)", limiteHora: 5.5 }]
+        }
+    }
+};
 
-    const listaHorarios = horariosPorModalidade[modalidadeSelecionada] || ["Consultar horário na recepção"];
+const nomesDiasSemana = [
+    "Domingo",
+    "Segunda-feira",
+    "Terça-feira",
+    "Quarta-feira",
+    "Quinta-feira",
+    "Sexta-feira",
+    "Sábado"
+];
+
+// Retorna apenas os horários válidos para um determinado dia (filtrando horários passados se for Hoje)
+function obterHorariosValidos(config, diaSemana, ehHoje) {
+    const listaBase = config.horariosPorDia[diaSemana] || config.horariosPorDia.padrao || [];
+    if (!ehHoje) return listaBase;
+
+    const agora = new Date();
+    const horaAtualDecimal = agora.getHours() + (agora.getMinutes() / 60);
+
+    // Só mantém horários que ainda não encerraram
+    return listaBase.filter(item => horaAtualDecimal < item.limiteHora);
+}
+
+// 1. Preenche o <select> de datas pulando "Hoje" caso todos os horários de hoje já tenham passado
+function atualizarDatasDisponiveis() {
+    if (!trialModalitySelect || !trialDateSelect) return;
+
+    const modalidade = trialModalitySelect.value;
+    const config = agendaModalidades[modalidade];
+    if (!config) return;
+
+    const hoje = new Date();
+    const datasValidas = [];
+
+    for (let i = 0; i < 21 && datasValidas.length < 6; i++) {
+        const dataFutura = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
+        const diaSemana = dataFutura.getDay();
+
+        if (config.diasPermitidos.includes(diaSemana)) {
+            const ehHoje = (i === 0);
+            const horariosDisponiveis = obterHorariosValidos(config, diaSemana, ehHoje);
+
+            // Se for hoje e todas as aulas já passaram, pula para o próximo dia disponível
+            if (ehHoje && horariosDisponiveis.length === 0) {
+                continue;
+            }
+
+            const diaStr = String(dataFutura.getDate()).padStart(2, "0");
+            const mesStr = String(dataFutura.getMonth() + 1).padStart(2, "0");
+            const anoStr = dataFutura.getFullYear();
+
+            const prefixoHoje = ehHoje ? "Hoje · " : i === 1 ? "Amanhã · " : "";
+            const textoOpcao = `${prefixoHoje}${nomesDiasSemana[diaSemana]} (${diaStr}/${mesStr}/${anoStr})`;
+            const valorOpcao = `${nomesDiasSemana[diaSemana]}, ${diaStr}/${mesStr}/${anoStr}`;
+
+            datasValidas.push({
+                texto: textoOpcao,
+                valor: valorOpcao,
+                diaSemana: diaSemana,
+                ehHoje: ehHoje
+            });
+        }
+    }
+
+    trialDateSelect.innerHTML = datasValidas
+        .map(d => `<option value="${d.valor}" data-weekday="${d.diaSemana}" data-today="${d.ehHoje}">${d.texto}</option>`)
+        .join("");
+
+    atualizarHorariosDoDia();
+}
+
+// 2. Preenche os horários exatos do dia selecionado (sem mostrar turnos já encerrados)
+function atualizarHorariosDoDia() {
+    if (!trialModalitySelect || !trialDateSelect || !trialShiftSelect) return;
+
+    const modalidade = trialModalitySelect.value;
+    const config = agendaModalidades[modalidade];
+    const opcaoSelecionada = trialDateSelect.options[trialDateSelect.selectedIndex];
+
+    if (!opcaoSelecionada) return;
+
+    const diaSemana = Number(opcaoSelecionada.dataset.weekday);
+    const ehHoje = opcaoSelecionada.dataset.today === "true";
+    const listaHorarios = obterHorariosValidos(config, diaSemana, ehHoje);
+
     trialShiftSelect.innerHTML = listaHorarios
-        .map(horario => `<option value="${horario}">${horario}</option>`)
+        .map(h => `<option value="${h.texto}">${h.texto}</option>`)
         .join("");
 }
 
-// Atualiza os horários sempre que o usuário trocar a modalidade manualmente no <select>
 if (trialModalitySelect) {
-    trialModalitySelect.addEventListener("change", (e) => {
-        atualizarHorariosFormulario(e.target.value);
-    });
-
-    // Inicializa com os horários da primeira opção ao carregar a página
-    atualizarHorariosFormulario(trialModalitySelect.value);
+    trialModalitySelect.addEventListener("change", atualizarDatasDisponiveis);
 }
 
-// Preenche modalidade e horários ao clicar em "AGENDE SUA AULA" na seção de Modalidades
+if (trialDateSelect) {
+    trialDateSelect.addEventListener("change", atualizarHorariosDoDia);
+}
+
+// Inicializa ao carregar a página
+atualizarDatasDisponiveis();
+
+// Vincula o botão "AGENDE SUA AULA" das modalidades ao formulário
 const mapaModalidadesSelect = {
     "MUAY THAI": "Muay Thai",
     "JIU-JITSU": "Jiu-Jitsu Adulto",
@@ -521,27 +635,26 @@ if (modalityCtaBtn && trialModalitySelect) {
 
         if (valorSelect) {
             trialModalitySelect.value = valorSelect;
-            atualizarHorariosFormulario(valorSelect);
+            atualizarDatasDisponiveis();
         }
 
         setTimeout(() => {
-            if (trialNameInput) {
-                trialNameInput.focus();
-            }
+            if (trialNameInput) trialNameInput.focus();
         }, 600);
     });
 }
 
-// Envio do formulário para o WhatsApp da MTH Academia com modalidade e horário exato
+// Envio formal para o WhatsApp da MTH Academia
 if (trialForm) {
     trialForm.addEventListener("submit", (e) => {
         e.preventDefault();
 
         const nome = trialNameInput.value.trim();
         const modalidade = trialModalitySelect.value;
-        const horario = trialShiftSelect.value;
+        const dataEscolhida = trialDateSelect.value;
+        const turno = trialShiftSelect.value;
 
-        const mensagem = `Olá! Meu nome é *${nome}*. Vim pelo site da MTH Academia e gostaria de agendar minha *1ª aula experimental gratuita* de *${modalidade}* no horário: *${horario}*.`;
+        const mensagem = `Olá! Gostaria de agendar uma aula experimental gratuita na *MTH Academia*.\n\n• *Nome:* ${nome}\n• *Modalidade:* ${modalidade}\n• *Data:* ${dataEscolhida}\n• *Turno/Horário:* ${turno}\n\nAguardo confirmação. Obrigado!`;
         const urlWhatsApp = `https://wa.me/5585996903254?text=${encodeURIComponent(mensagem)}`;
 
         window.open(urlWhatsApp, "_blank", "noopener,noreferrer");

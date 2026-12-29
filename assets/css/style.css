@@ -3048,6 +3048,11 @@ iframe {
     border-color: var(--mth-red);
 }
 
+.trial-field input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
 .trial-submit-btn {
     margin-top: 6px;
     width: 100%;
