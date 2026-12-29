@@ -5,59 +5,62 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-> **Corpo em movimento, mente blindada.**  
-> Landing page oficial da **MTH Academia**, referência em musculação, artes marciais e treinamento funcional nos bairros Parque Montenegro II e Prefeito José Walter, em Fortaleza/CE.
+> **"Corpo em movimento, mente blindada."**  
+> Landing page oficial da **MTH Academia**, referência em musculação, artes marciais, treinamento funcional e corrida nos bairros Parque Montenegro II e Prefeito José Walter, em Fortaleza/CE.
 
-🔗 **Acesse o projeto online:** [italosilva8622.github.io/mth-academia](https://italosilva8622.github.io/mth-academia/)
+🔗 **Acesse o projeto online:** [italosilva8622.github.io/mth-academia](https://github.io)
 
 ---
 
 ## 📋 Sobre o Projeto
 
-Desenvolvido com foco em **performance, conversão e identidade visual forte** (tons de preto profundo `#0A0A0C` e vermelho `#DC2626`), o site apresenta a história de mais de 11 anos da academia fundada por Regis Silva, sua equipe de profissionais, modalidades, planos e localização.
+Desenvolvido do zero com foco em **performance, responsividade e conversão de alunos**, o projeto apresenta a identidade visual da MTH Academia (preto profundo `#0A0A0C` e vermelho `#DC2626`). A página reúne mais de 11 anos de história fundada por Regis Silva, estrutura em Bento Grid, equipe de profissionais, calculadora interativa de treinos e sistema de agendamento integrado ao WhatsApp.
 
-### ✨ Principais Funcionalidades
+---
 
-- **Header Inteligente & Barra de Progresso:** Menu fixo com efeito *glassmorphism* ao rolar a página e barra de progresso vermelha indicando o avanço da leitura.
-- **Animações de Revelação (`IntersectionObserver`):** Entrada suave das seções durante a rolagem sem bibliotecas externas.
-- **Contadores Dinâmicos:** Cálculo automático dos anos de história da academia a partir da data de fundação (`data-fundacao`) e animação numérica progressiva.
+## ✨ Funcionalidades e Diferenciais Técnicos
+
+### 🎨 Interface & Experiência do Usuário (UI/UX)
+- **Header Inteligente & Menu Mobile:** Barra de navegação fixa com efeito *glassmorphism*, barra de progresso vermelha indicando o avanço da leitura e gaveta lateral responsiva com *overlay*.
+- **Animações sob Demanda (`IntersectionObserver`):** Revelação suave das seções durante a rolagem e contadores numéricos dinâmicos que calculam automaticamente os anos de história da academia a partir da data de fundação (`data-fundacao`).
+- **Estrutura em Bento Grid:** Grade assimétrica e responsiva destacando os ambientes da academia (Musculação, Tatame & Ringue, Espaço Funcional, Cardio e Recepção).
+
+### ⚙️ Interatividade com JavaScript Puro
 - **Vitrine Interativa de Modalidades:**
-  - Filtro por categorias (*Aulas de Luta*, *Aulas Coletivas* e *Extras*).
-  - Navegação tipo carrossel com pré-carregamento de imagens para transições sem piscar.
+  - Filtro por categorias (*Aulas de Luta*, *Aulas Coletivas* e *Extras*) e navegação em carrossel com pré-carregamento de imagens (*preload*) para evitar piscadas na troca.
   - **Popover de Horários:** Caixa flutuante dinâmica exibindo dias e horários específicos de cada modalidade.
-  - Links diretos no rodapé que rolam até a seção e abrem automaticamente a modalidade selecionada.
-- **Catálogo MTH Wear (Outfit Oficial):** Exibição das peças exclusivas disponíveis na recepção da academia.
-- **Feed Social em Carrossel Infinito (Marquee):** Duas fileiras animadas em direções opostas com pausa ao passar o mouse (`:hover`).
-- **Mapa em Modo Escuro & Pino Personalizado:** Integração com Google Maps estilizado via filtros CSS com marcador customizado da marca e botão de rota direta.
-- **Botão Flutuante de WhatsApp & Ano Dinâmico:** Contato rápido para agendamento de aula experimental e atualização automática do ano no rodapé.
+  - **Navegação Sincronizada:** Clicar em uma modalidade no rodapé rola a página até a vitrine e seleciona automaticamente a aba e o slide correspondentes, enquanto o botão *"Agende sua aula"* pré-seleciona a modalidade no formulário de agendamento.
+- **Calculadora Interativa de Treino Ideal:** Cruza o objetivo do usuário, nível de experiência e dias disponíveis por semana (`2x` a `7x`) para gerar uma divisão de treino recomendada e um link personalizado para o WhatsApp.
+- **Agendador Inteligente de Aula Experimental:**
+  - Calcula automaticamente as próximas datas válidas da semana de acordo com os dias em que cada modalidade acontece.
+  - **Filtro de Horário em Tempo Real:** Caso o usuário selecione o dia atual (*"Hoje"*), o script verifica a hora do dispositivo e oculta turnos ou aulas que já encerraram.
+- **Catálogo MTH Wear Interativo:** Seletor de tamanhos (`P`, `M`, `G`, `GG`) que atualiza dinamicamente a mensagem de consulta de estoque no WhatsApp.
+- **FAQ em Acordeão & Social Marquee:** Perguntas frequentes expansíveis e carrossel infinito em duas direções com pausa no `:hover` exibindo fotos da comunidade.
+- **Mapa Estilizado em Modo Escuro:** Integração com Google Maps tratada via filtros CSS com pino personalizado da marca e onda pulsante (`@keyframes`).
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
 - **HTML5 Semântico:** Estruturação acessível e otimizada para SEO local.
-- **CSS3 Moderno:**
-  - Variáveis CSS (`:root`) para padronização de paleta e tipografia (*Barlow Condensed*, *Oswald* e *Inter*).
-  - Layouts responsivos com **CSS Grid** e **Flexbox**.
-  - Animações `@keyframes` (Marquee infinito e pulso no marcador do mapa).
-- **JavaScript (Vanilla ES6+):** Manipulação de DOM, `IntersectionObserver`, `requestAnimationFrame` e gerenciamento de estado da vitrine de modalidades.
+- **CSS3 Moderno:** Variáveis (`:root`), CSS Grid, Flexbox, `backdrop-filter`, `clamp()` para tipografia fluida (*Barlow Condensed*, *Chakra Petch* e *Inter*) e animações `@keyframes`.
+- **JavaScript (Vanilla ES6+):** Manipulação de DOM, `IntersectionObserver`, `requestAnimationFrame`, manipulação de objetos `Date` e codificação dinâmica de URLs para API do WhatsApp (`wa.me`).
 
 ---
 
 ## 📁 Estrutura de Pastas
 
 ```text
-italosilva8622-mth-academia/
-├── index.html              # Estrutura principal da página
+mth-academia/
+├── index.html              # Estrutura semântica e seções da landing page
 ├── README.md               # Documentação do projeto
-├── Anotações.txt           # Notas e rascunhos de desenvolvimento
 └── assets/
     ├── css/
-    │   └── style.css       # Estilização, variáveis, grid e animações
+    │   └── style.css       # Design system, responsividade, Bento Grid e animações
     ├── js/
-    │   └── script.js       # Interatividade, vitrine, contadores e observers
-    └── img/                # Logotipos, fotos da equipe, modalidades e feed
-        └── outfit/         # Imagens da linha MTH Wear
+    │   └── script.js       # Lógica da vitrine, calculadora, agendador e observers
+    └── img/                # Logotipos, fotos da equipe, estrutura, modalidades e feed
+        └── outfit/         # Fotos dos produtos exclusivos MTH Wear
 ```
 
 ---
@@ -70,18 +73,19 @@ italosilva8622-mth-academia/
    ```
 2. Acesse a pasta do projeto:
    ```bash
-   cd MTH-Academia
+   cd mth-academia
    ```
-3. Abra o arquivo `index.html` diretamente no navegador ou utilize a extensão **Live Server** no VS Code.
+3. Abra o arquivo `index.html` no navegador ou inicie com a extensão **Live Server** no VS Code.
 
 ---
 
 ## 📍 Informações da Academia
 
 - **Endereço:** Rua N, nº 547, Montenegro — Prefeito José Walter, Fortaleza/CE · CEP 60751-500
-- **Horários:** Seg a Sex (05h às 22h) · Sábado (07h às 14h) · Domingo (08h às 12h)
+- **Horários:** Seg a Sex (`05h00 às 22h00`) · Sábado (`07h00 às 14h00`) · Domingo (`08h00 às 12h00`)
 - **Contato:** (85) 99690-3254
 
 ---
 
 Desenvolvido por **Ítalo Silva** 🚀
+    
