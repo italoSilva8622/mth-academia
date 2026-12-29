@@ -187,7 +187,7 @@ iframe {
     border-radius: 10px;
     height: 45px;
     padding: 0 20px;
-    font-family: var(--p);
+    font-family: var(--font-body);
     font-size: 12px;
     font-weight: 600;
     line-height: 1;
@@ -199,6 +199,119 @@ iframe {
 .button-header:hover {
     box-shadow: 2px 2px 35px rgba(220, 38, 38, 0.8);
     transform: translateY(-2px);
+}
+
+/* ---------------------------  Estilização do Menu Hambúrguer Mobile  ------------------------------------------------------------------------- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background-color: rgba(20, 20, 24, 0.8);
+    border: 1px solid var(--mth-border);
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1003;
+    transition: border-color 0.25s ease;
+}
+
+.menu-toggle:hover {
+    border-color: var(--mth-red);
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--mth-white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+/* Animação do Hambúrguer virando "X" */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+    background-color: var(--mth-red);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+    background-color: var(--mth-red);
+}
+
+/* Fundo escuro atrás da gaveta mobile */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Responsividade do Header (Telas <= 960px) */
+@media (max-width: 960px) {
+    .header {
+        padding: 0 20px;
+        /* Evita que overflow-x: clip corte o menu lateral fixo */
+        overflow-x: visible;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-header {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        max-width: 82vw;
+        height: 100vh;
+        background-color: var(--mth-surface);
+        border-left: 1px solid var(--mth-border);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 96px 28px 32px;
+        gap: 20px;
+        z-index: 1001;
+        box-shadow: -15px 0 40px rgba(0, 0, 0, 0.85);
+        transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .nav-header.open {
+        right: 0;
+    }
+
+    .link-header {
+        margin-right: 0;
+        font-size: 15px;
+        width: 100%;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .button-header {
+        margin-top: 12px;
+        width: 100%;
+        height: 48px;
+        font-family: var(--font-body);
+    }
 }
 
 /* ---------------------------  Estilização da seção do painel principal  ------------------------------------------------------------------------- */
@@ -3540,4 +3653,275 @@ iframe {
     opacity: 1;
     visibility: visible;
     transform: translateX(0);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE GERAL (TABLET E CELULAR)
+   ========================================================================== */
+
+/* 1. Notebooks menores e Tablets em paisagem (até 1080px) */
+@media (max-width: 1080px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 230px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+    }
+
+    .modality-showcase {
+        gap: 36px;
+    }
+}
+
+/* 2. Tablets em retrato e Telas médias (até 960px) */
+@media (max-width: 960px) {
+    /* Espaçamento padrão das seções */
+    .why-container,
+    .about-container,
+    .team-container,
+    .structure-container,
+    .modalities-container,
+    .calc-container,
+    .plans-container,
+    .faq-container,
+    .reviews-container,
+    .outfit-container,
+    .events-container,
+    .trial-container,
+    .contact-container {
+        margin: 60px auto;
+        padding: 0 22px;
+    }
+
+    .social-feed {
+        padding: 60px 0;
+    }
+
+    .social-container {
+        padding: 0 22px;
+    }
+
+    /* Grids de 3 colunas passam para 1 coluna centralizada */
+    .why-grid,
+    .plans-grid,
+    .reviews-grid,
+    .outfit-grid,
+    .events-grid {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+        margin: 0 auto;
+    }
+
+    /* About (Texto em cima, Vídeo vertical embaixo) */
+    .about-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 44px;
+    }
+
+    .about-content-right {
+        width: 100%;
+    }
+
+    /* Modalidades (Foto em cima, Texto e botões embaixo) */
+    .modality-showcase {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+        margin-top: 36px;
+    }
+
+    .modality-media {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    /* Calculadora, FAQ, Banner de Agendamento e Contato em 1 coluna */
+    .calc-box,
+    .faq-layout,
+    .trial-box,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .calc-box,
+    .trial-box {
+        padding: 30px 24px;
+    }
+
+    .faq-support-box {
+        max-width: 100%;
+    }
+
+    /* Mapa no mobile */
+    .contact-map-wrapper {
+        min-height: 360px;
+    }
+
+    .contact-map {
+        min-height: 520px;
+    }
+}
+
+/* 3. Celulares (até 600px) */
+@media (max-width: 600px) {
+    /* Painel Principal */
+    .panel-content {
+        padding: 110px 20px 90px;
+    }
+
+    .overlapping-title {
+        letter-spacing: 2px;
+    }
+
+    .overlapping-subtitle {
+        letter-spacing: 2px;
+        font-size: 0.85rem;
+    }
+
+    .panel-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .overlay-button {
+        width: 100%;
+        height: 52px;
+        font-size: 15px;
+    }
+
+    /* Cards "Por que a MTH" */
+    .why-card {
+        min-height: 300px;
+        padding: 24px;
+    }
+
+    /* Números (Statistic) */
+    .statistic-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 48px auto;
+    }
+
+    /* Estrutura (Bento Grid em 1 coluna) */
+    .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 230px;
+    }
+
+    .bento-featured {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    /* Equipe em 1 coluna */
+    .team-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    /* Botões e Popover de Modalidades */
+    .modality-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modality-cta-btn,
+    .modality-schedule-btn,
+    .schedule-popover-wrapper {
+        width: 100%;
+    }
+
+    .schedule-popover {
+        left: 0;
+        transform: translateX(0) translateY(8px);
+        width: 100%;
+    }
+
+    .schedule-popover.open {
+        transform: translateX(0) translateY(0);
+    }
+
+    .schedule-popover::after {
+        left: 50%;
+    }
+
+    /* Calculadora e Formulário de Agendamento */
+    .calc-options,
+    .result-metrics,
+    .trial-row {
+        grid-template-columns: 1fr;
+    }
+
+    .trial-form {
+        padding: 20px;
+    }
+
+    /* Feed do Instagram */
+    .social-stats {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .follow-mth-btn {
+        width: 100%;
+    }
+
+    .feed-card {
+        width: 175px;
+        height: 175px;
+    }
+
+    .feed-marquee-wrapper::before,
+    .feed-marquee-wrapper::after {
+        width: 30px;
+    }
+
+    /* Contato */
+    .contact-card {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .contact-value,
+    .contact-value-text {
+        font-size: 22px;
+    }
+
+    /* Footer */
+    .footer {
+        padding-top: 50px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Botão flutuante do WhatsApp mais discreto no mobile */
+    .whatsapp-float {
+        width: 54px;
+        height: 54px;
+        bottom: 18px;
+        right: 18px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
+    }
 }

@@ -1,5 +1,6 @@
 //Animação tipo progresso ao rola a página
 const scrollProgress = document.getElementById('scroll-progress');
+const header = document.querySelector('header')
 
 window.addEventListener('scroll', () => {
     // Sua animação atual do header
@@ -20,7 +21,7 @@ window.addEventListener('scroll', () => {
 });
 
 
-//Animação do header ao rolar a página
+/* //Animação do header ao rolar a página
 const header = document.querySelector('header')
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
@@ -28,7 +29,38 @@ window.addEventListener('scroll', () => {
     } else {
         header.classList.remove('rolando')
     }
-})
+}) */
+
+
+// Controle do Menu Hambúrguer Mobile
+const menuToggle = document.getElementById("menu-toggle");
+const navHeader = document.getElementById("nav-header");
+const menuOverlay = document.getElementById("menu-overlay");
+
+function fecharMenuMobile() {
+    if (!menuToggle || !navHeader || !menuOverlay) return;
+    menuToggle.classList.remove("active");
+    navHeader.classList.remove("open");
+    menuOverlay.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+}
+
+if (menuToggle && navHeader && menuOverlay) {
+    menuToggle.addEventListener("click", () => {
+        const aberto = navHeader.classList.toggle("open");
+        menuToggle.classList.toggle("active", aberto);
+        menuOverlay.classList.toggle("active", aberto);
+        menuToggle.setAttribute("aria-expanded", aberto);
+    });
+
+    // Fecha ao clicar no fundo escuro
+    menuOverlay.addEventListener("click", fecharMenuMobile);
+
+    // Fecha automaticamente ao clicar em qualquer link ou botão dentro do menu
+    navHeader.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", fecharMenuMobile);
+    });
+}
 
 
 //Animação das sections ao rolar a página
@@ -120,7 +152,7 @@ const modalidadesData = {
     luta: [
         {
             title: "MUAY THAI",
-            desc: "O Muay Thai na MTH Academia é uma prática que oferece aos alunos a oprtunidade de desenvolver força, resistência e agilidade, enquanto aprendem uma arte marcial de impacto e rica em tradição. Conhecida como 'a arte das oito armas' devido ao uso combinado de punhos, cotovelos, joelhos e canelas, o Muay Thai é uma modalidade que traz benefícios físicos e mentais para todos os praticantes.",
+            desc: "O Muay Thai na MTH Academia é uma prática que oferece aos alunos a oportunidade de desenvolver força, resistência e agilidade, enquanto aprendem uma arte marcial de impacto e rica em tradição. Conhecida como 'a arte das oito armas' devido ao uso combinado de punhos, cotovelos, joelhos e canelas, o Muay Thai é uma modalidade que traz benefícios físicos e mentais para todos os praticantes.",
             note: "* aula experimental gratuita · consulte horários",
             img: "./assets/img/muay-thai.jpg",
             schedules: [
@@ -153,7 +185,7 @@ const modalidadesData = {
     coletivas: [
         {
             title: "MUSCULAÇÃO",
-            desc: "A musculação na MTH Academia é uma atividade voltada para quem busca melhorar a saúde, alcançar condicionamento físico, aumentar a força ou definir o corpo de forma segura e eficiente. Com um ambiente bem equipado e profissional capacitados, a academia oferece programas de treino personalizados que se adaptam às necessidades, o objetivo e nível de cada aluno, seja ele inicinte ou experiente.",
+            desc: "A musculação na MTH Academia é uma atividade voltada para quem busca melhorar a saúde, alcançar condicionamento físico, aumentar a força ou definir o corpo de forma segura e eficiente. Com um ambiente bem equipado e profissional capacitados, a academia oferece programas de treino personalizados que se adaptam às necessidades, o objetivo e nível de cada aluno, seja ele iniciante ou experiente.",
             note: "* acompanhamento profissional em todos os horários · agende uma aula experimental",
             img: "./assets/img/musculacao.jpg",
             schedules: [

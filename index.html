@@ -12,19 +12,34 @@
 <body>
     <main>
         <header class="header">
-            <div class="scroll-progress-bar" id="scroll-progress"></div>
+            <a href="#home" aria-label="Início MTH Academia">
+                <img src="./assets/img/mth_academia_transparente_nitida.png" alt="Logo MTH Academia" class="logo-header">
+            </a>
 
-            <img class="logo-header" src="./assets/img/mth_academia_transparente_nitida.png" alt="Logo da MTH Academia">
+            <!-- Fundo escuro atrás do menu mobile quando aberto -->
+            <div class="menu-overlay" id="menu-overlay"></div>
 
-            <div class="nav-header">
-                <a href="#" class="link-header">Inicio</a>
-                <a href="#sobre" class="link-header">Sobre nós</a>
+            <!-- Navegação (Desktop e Gaveta Mobile) -->
+            <nav class="nav-header" id="nav-header">
+                <a href="#" class="link-header">Início</a>
+                <a href="#sobre" class="link-header">Sobre</a>
+                <a href="#estrutura" class="link-header">Estrutura</a>
                 <a href="#modalidades" class="link-header">Modalidades</a>
                 <a href="#matricule-se" class="link-header">Planos</a>
-                <a href="#outfit" class="link-header">Outfit</a>
-                <a href="#contato" class="link-header">Contatos</a>
-                <a href="#matricule-se" class="button-header">Matricule-se</a>
-            </div>
+                <a href="#contato" class="link-header">Contato</a>
+
+                <a href="#agendar" class="button-header">Matricule-se</a>
+            </nav>
+
+            <!-- Botão Hambúrguer (visível apenas em telas <= 960px) -->
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Barra de progresso vermelha -->
+            <div class="scroll-progress-bar" id="scroll-progress"></div>
         </header>
 
         <section class="panel reveal" id="panel">
@@ -1150,7 +1165,7 @@
 
                         <!-- Cópia idêntica para o loop infinito não dar salto -->
                         <a href="https://www.instagram.com/mthacademia" target="_blank" rel="noopener noreferrer"
-                            class="feed-card"><img src="./assets/img/feed-1.jpg" alt="Treino na MTH Academia"></a>
+                            class="feed-card"><img src="./assets/img/feed-1.png" alt="Treino na MTH Academia"></a>
                         <a href="https://www.instagram.com/mthacademia" target="_blank" rel="noopener noreferrer"
                             class="feed-card"><img src="./assets/img/feed-2.jpg" alt="Muay Thai MTH"></a>
                         <a href="https://www.instagram.com/mthacademia" target="_blank" rel="noopener noreferrer"
@@ -1409,8 +1424,9 @@
                                 </svg>
                             </a>
 
-                            <a href="https://wa.me/5585996903254?text=Olá! Vim pelo site da MTH Academia e gostaria de mais informações." target="_blank" rel="noopener noreferrer"
-                                aria-label="WhatsApp MTH Academia" class="footer-social-icon">
+                            <a href="https://wa.me/5585996903254?text=Olá! Vim pelo site da MTH Academia e gostaria de mais informações."
+                                target="_blank" rel="noopener noreferrer" aria-label="WhatsApp MTH Academia"
+                                class="footer-social-icon">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
                                     xmlns="http://w3.org">
                                     <path
